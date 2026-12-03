@@ -1,0 +1,243 @@
+{
+  "logs": [
+    {
+      "id": "a",
+      "box": "old",
+      "slot": "s2",
+      "at": 5,
+      "field": "reconnect",
+      "count": 1
+    },
+    {
+      "id": "b",
+      "box": "old",
+      "slot": "s2",
+      "at": 8,
+      "field": "reconnect",
+      "count": 1
+    },
+    {
+      "id": "c",
+      "box": "new",
+      "work": "P",
+      "at": 10,
+      "field": "reconnect",
+      "count": 1
+    },
+    {
+      "id": "d",
+      "box": "new",
+      "work": "R",
+      "at": 6,
+      "field": "reconnect",
+      "count": 2,
+      "arrived": 13
+    },
+    {
+      "id": "e",
+      "box": "new",
+      "work": "S",
+      "at": 11,
+      "field": "probe",
+      "count": 1,
+      "arrived": 16
+    }
+  ],
+  "bind": [
+    {
+      "box": "old",
+      "slot": "s2",
+      "work": "P",
+      "span": [
+        1,
+        7
+      ]
+    },
+    {
+      "box": "old",
+      "slot": "s2",
+      "work": "Q",
+      "span": [
+        7,
+        12
+      ]
+    }
+  ],
+  "members": [
+    {
+      "actor": "u",
+      "stableReceiver": "vendor"
+    },
+    {
+      "actor": "agent",
+      "stableReceiver": "vendor"
+    }
+  ],
+  "grants": [
+    {
+      "receiver": "vendor",
+      "works": [
+        "P"
+      ]
+    },
+    {
+      "receiver": "vendor",
+      "works": [
+        "P",
+        "Q"
+      ],
+      "kind": "retired",
+      "through": 12
+    }
+  ],
+  "summaries": [
+    {
+      "id": "full",
+      "span": [
+        1,
+        12
+      ],
+      "field": "reconnect"
+    },
+    {
+      "id": "sub",
+      "span": [
+        1,
+        7
+      ],
+      "field": "reconnect"
+    },
+    {
+      "id": "mid",
+      "span": [
+        7,
+        11
+      ],
+      "field": "reconnect"
+    },
+    {
+      "id": "other",
+      "span": [
+        5,
+        9
+      ],
+      "field": "reconnect"
+    },
+    {
+      "id": "station",
+      "span": [
+        1,
+        16
+      ],
+      "fields": [
+        "reconnect",
+        "probe"
+      ]
+    }
+  ],
+  "deliveries": [
+    {
+      "id": "d1",
+      "kind": "collected",
+      "actor": "u",
+      "bucket": "full",
+      "counts": 3,
+      "at": 12
+    },
+    {
+      "id": "d2",
+      "kind": "collected",
+      "actor": "u",
+      "bucket": "mid",
+      "counts": 2,
+      "at": 12
+    },
+    {
+      "id": "d3",
+      "kind": "sent-unconfirmed",
+      "actor": "agent",
+      "bucket": "other",
+      "counts": 4,
+      "at": 13
+    }
+  ],
+  "requests": [
+    {
+      "id": "z",
+      "actor": "agent",
+      "bucket": "sub",
+      "at": 13
+    },
+    {
+      "id": "y",
+      "actor": "u",
+      "kind": "revision",
+      "bucket": "full",
+      "at": 14
+    },
+    {
+      "id": "z2",
+      "actor": "agent",
+      "station": "B",
+      "bucket": "station",
+      "at": 13
+    }
+  ],
+  "policy": [
+    {
+      "id": "privacy",
+      "unknownRange": [
+        0,
+        4
+      ],
+      "candidateWidths": [
+        1,
+        2,
+        4
+      ],
+      "minProtectedPossibilities": 2,
+      "stable": "vendor"
+    }
+  ],
+  "bindingsCorrections": [
+    {
+      "box": "old",
+      "slot": "s2",
+      "work": "Q",
+      "span": [
+        6,
+        12
+      ],
+      "arrived": 18
+    }
+  ],
+  "boundedCase": [
+    {
+      "id": "known-1",
+      "works": [
+        "R",
+        "S"
+      ],
+      "count": 4,
+      "kind": "collected"
+    },
+    {
+      "id": "known-2",
+      "works": [
+        "S",
+        "T"
+      ],
+      "count": 4,
+      "kind": "sent-unconfirmed"
+    },
+    {
+      "id": "pending",
+      "works": [
+        "R",
+        "T"
+      ],
+      "count": 4,
+      "kind": "requested"
+    }
+  ]
+}
